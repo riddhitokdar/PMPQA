@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agile MCQ Practice • Simplilearn Answer Booklet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #6366f1;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid #e5e7eb;
+        }
+        
+        .dark .option-card {
+            border-color: #374151;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            border-color: #6366f1;
+        }
+        
+        .option-card.selected {
+            border-color: #6366f1;
+            background-color: #f0f0ff;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .dark .option-card.selected {
+            background-color: #312e81;
+            border-color: #6366f1;
+        }
+        
+        .option-card.correct {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+        }
+        
+        .dark .option-card.correct {
+            background-color: #14532d;
+            border-color: #22c55e;
+        }
+        
+        .option-card.incorrect {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        
+        .dark .option-card.incorrect {
+            background-color: #450a0a;
+            border-color: #ef4444;
+        }
+
+        .nav-button {
+            transition: all 0.1s ease;
+        }
+
+        .nav-button:active {
+            transform: scale(0.95);
+        }
+
+        .section-header {
+            font-size: 0.875rem;
+            letter-spacing: -.025em;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .mcq-container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feedback-box {
+            animation: fadeInUp 0.3s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .option-letter {
+            font-weight: 700;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+
+        .stat-value {
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+        }
+
+        .mini-nav {
+            scrollbar-width: thin;
+            scrollbar-color: #64748b30 transparent;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+    <!-- Navbar -->
+    <nav class="border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-lg sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-x-4">
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-inner">
+                            <i class="fa-solid fa-graduation-cap text-white text-3xl"></i>
+                        </div>
+                        <div>
+                            <span class="font-display text-2xl font-semibold tracking-tighter">Agile MCQ</span>
+                            <span class="text-xs px-2 py-0.5 bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 rounded-full font-mono tracking-[1px] text-[10px]">SIMPLILEARN</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:block text-sm text-zinc-500 dark:text-zinc-400 pl-3 border-l border-zinc-200 dark:border-zinc-700">
+                        929 Practice Questions • Answer Booklet
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-x-2">
+                    <!-- Progress -->
+                    <div class="hidden sm:flex items-center gap-x-3 bg-zinc-100 dark:bg-zinc-900 rounded-3xl px-4 py-1.5 text-sm">
+                        <div class="flex items-center gap-x-2">
+                            <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                            <span id="progress-text" class="font-mono text-xs font-semibold tabular-nums">0/929</span>
+                        </div>
+                        <div class="w-24 h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Score -->
+                    <div class="flex items-center gap-x-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-3xl px-4 py-1.5 text-sm shadow-sm">
+                        <i class="fa-solid fa-tachometer-alt text-emerald-500"></i>
+                        <span class="font-semibold tabular-nums"><span id="correct-count">0</span>/<span id="attempted-count">0</span></span>
+                        <span id="accuracy-text" class="text-emerald-600 dark:text-emerald-400 font-mono text-xs font-bold">(0%)</span>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" 
+                            class="w-10 h-10 flex items-center justify-center text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-2xl transition-colors">
+                        <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-lg"></i>
+                    </button>
+
+                    <button onclick="resetProgress()" 
+                            class="px-4 py-2 text-sm flex items-center gap-x-2 text-zinc-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-2xl transition-colors text-xs font-medium">
+                        <i class="fa-solid fa-undo"></i>
+                        <span class="hidden md:inline">Reset</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-screen-2xl mx-auto px-6 pt-8 pb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Main Question Area -->
+            <div class="lg:col-span-8 xl:col-span-8">
+                <div id="question-card"
+                     class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-xl shadow-zinc-900/5 dark:shadow-black/20 p-8 md:p-10 min-h-[520px] flex flex-col">
+                    
+                    <!-- Question Header -->
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-x-3">
+                            <div class="px-4 py-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-2xl flex items-center gap-x-2">
+                                <span class="font-mono text-xs tracking-[1.5px] text-zinc-500 dark:text-zinc-400">QUESTION</span>
+                                <span id="q-id-badge" 
+                                      class="font-display font-bold text-xl tabular-nums text-indigo-600 dark:text-indigo-400">001</span>
+                            </div>
+                            <div id="q-status-badge"
+                                 class="hidden items-center gap-x-1.5 px-3 py-1 text-xs font-medium rounded-2xl">
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-x-2">
+                            <button onclick="markForReview()" 
+                                    class="flex items-center gap-x-2 px-4 py-2 text-xs font-medium rounded-2xl border border-zinc-200 dark:border-zinc-700 hover:bg-amber-50 dark:hover:bg-amber-950/30 hover:border-amber-300 transition-colors">
+                                <i class="fa-solid fa-flag text-amber-500"></i>
+                                <span class="hidden md:inline text-xs">Review</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div class="flex-1">
+                        <h1 id="q-text" 
+                            class="question-text text-zinc-800 dark:text-zinc-100 leading-tight tracking-[-0.015em]">
+                        </h1>
+
+                        <!-- Options -->
+                        <div id="options-container" class="mt-8 space-y-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Feedback Area -->
+                    <div id="feedback-area" class="hidden mt-8 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950/70">
+                        <div class="flex items-start gap-4">
+                            <div id="feedback-icon" class="mt-0.5 w-9 h-9 flex-shrink-0 rounded-2xl flex items-center justify-center text-xl"></div>
+                            <div class="flex-1 min-w-0">
+                                <div id="feedback-title" class="font-semibold text-lg mb-1"></div>
+                                <div id="feedback-correct" class="text-sm text-emerald-600 dark:text-emerald-400 font-medium mb-3"></div>
+                                <div id="explanation-text" 
+                                     class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center justify-between pt-8 mt-auto border-t border-zinc-100 dark:border-zinc-800">
+                        <div class="flex items-center gap-x-3">
+                            <button onclick="prevQuestion()" 
+                                    class="nav-button flex items-center gap-x-2 px-6 py-3 text-sm font-semibold rounded-2xl border border-zinc-200 dark:border-zinc-700 hover:bg-white dark:hover:bg-zinc-800 active:scale-[0.985]">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Previous</span>
+                            </button>
+                            
+                            <button onclick="nextQuestion()" 
+                                    class="nav-button flex items-center gap-x-2 px-6 py-3 text-sm font-semibold rounded-2xl bg-zinc-900 hover:bg-black text-white dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100 active:scale-[0.985]">
+                                <span>Next</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-x-3">
+                            <button onclick="checkAnswer()" id="check-btn"
+                                    class="px-8 py-3.5 text-sm font-bold rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white flex items-center gap-x-2 shadow-lg shadow-indigo-600/30 transition-all">
+                                <i class="fa-solid fa-check-double"></i>
+                                <span>Check Answer</span>
+                            </button>
+                            
+                            <button onclick="revealAnswer()" id="reveal-btn"
+                                    class="hidden px-5 py-3.5 text-sm font-semibold rounded-2xl border border-zinc-300 dark:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                                Show Explanation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="lg:col-span-4 xl:col-span-4 space-y-6">
+                
+                <!-- Quick Stats -->
+                <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                    <div class="section-header mb-4 px-1">YOUR PROGRESS</div>
+                    
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div>
+                            <div class="text-3xl font-display font-bold tabular-nums text-zinc-900 dark:text-white" id="sidebar-attempted">0</div>
+                            <div class="text-[10px] uppercase tracking-widest text-zinc-500 mt-0.5">Attempted</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-display font-bold tabular-nums text-emerald-600" id="sidebar-correct">0</div>
+                            <div class="text-[10px] uppercase tracking-widest text-zinc-500 mt-0.5">Correct</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-display font-bold tabular-nums text-amber-500" id="sidebar-accuracy">0</div>
+                            <div class="text-[10px] uppercase tracking-widest text-zinc-500 mt-0.5">Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jump & Search -->
+                <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                    <div class="section-header mb-3 px-1">JUMP TO QUESTION</div>
+                    
+                    <div class="flex gap-2">
+                        <div class="flex-1">
+                            <input id="jump-input" type="number" min="1" max="1000" placeholder="Question #"
+                                   class="w-full px-4 py-3 text-sm font-mono bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 focus:border-indigo-400 rounded-2xl outline-none">
+                        </div>
+                        <button onclick="jumpToQuestion()" 
+                                class="px-5 bg-zinc-900 hover:bg-black dark:bg-white dark:text-zinc-900 text-white font-semibold rounded-2xl text-sm">Go</button>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button onclick="goToRandomUnanswered()" 
+                                class="w-full flex items-center justify-center gap-x-2 text-xs py-3 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-600 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-medium text-zinc-600 dark:text-zinc-300">
+                            <i class="fa-solid fa-dice"></i>
+                            <span>Random Unanswered</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                    <div class="section-header mb-3 px-1">SEARCH QUESTIONS</div>
+                    <div class="relative">
+                        <input id="search-input" type="text" placeholder="Search question text or keywords..."
+                               onkeyup="filterQuestions()"
+                               class="w-full pl-10 pr-4 py-3 text-sm bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 focus:border-indigo-400 rounded-2xl outline-none">
+                        <i class="fa-solid fa-search absolute left-4 top-4 text-zinc-400"></i>
+                    </div>
+                    <div id="search-results" class="hidden mt-3 max-h-48 overflow-auto text-sm border border-zinc-100 dark:border-zinc-700 rounded-2xl p-1 mini-nav"></div>
+                </div>
+
+                <!-- Legend -->
+                <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-5 text-xs shadow-sm">
+                    <div class="section-header mb-3 px-1">STATUS LEGEND</div>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2 text-[10px]">
+                        <div class="flex items-center gap-x-2"><span class="inline-block w-3 h-3 rounded bg-emerald-500"></span> <span class="text-zinc-600 dark:text-zinc-300">Correct</span></div>
+                        <div class="flex items-center gap-x-2"><span class="inline-block w-3 h-3 rounded bg-red-500"></span> <span class="text-zinc-600 dark:text-zinc-300">Incorrect</span></div>
+                        <div class="flex items-center gap-x-2"><span class="inline-block w-3 h-3 rounded bg-amber-400"></span> <span class="text-zinc-600 dark:text-zinc-300">Marked</span></div>
+                        <div class="flex items-center gap-x-2"><span class="inline-block w-3 h-3 rounded border border-zinc-300 dark:border-zinc-600"></span> <span class="text-zinc-600 dark:text-zinc-300">Unattempted</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-zinc-200 dark:border-zinc-800 py-6 text-center text-xs text-zinc-400">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            Built from <span class="font-medium">Simplilearn Agile Answer Booklet</span> • 929 extracted questions • For practice &amp; certification prep
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script
+        function initTailwind() {
+            document.documentElement.classList.add('dark'); // default dark for modern feel
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'display': ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif']
+                        }
+                    }
+                }
+            };
+        }
+
+        let questions = [];
+        let currentIndex = 0;
+        let userAnswers = {}; // { questionId: { selected: number, correct: boolean, marked: boolean } }
+        let filteredQuestionIds = null;
+
+        // Load questions
+        async function loadQuestions() {
+            try {
+                const res = await fetch('questions.json');
+                if (!res.ok) throw new Error('Failed to load questions.json');
+                questions = await res.json();
+                
+                // Sort by id just in case
+                questions.sort((a, b) => a.id - b.id);
+                
+                console.log(`Loaded ${questions.length} questions`);
+                
+                // Load saved progress
+                loadProgressFromStorage();
+                
+                // Render first question
+                if (questions.length > 0) {
+                    showQuestion(0);
+                    updateSidebarStats();
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('question-card').innerHTML = `
+                    <div class="p-8 text-center">
+                        <i class="fa-solid fa-exclamation-triangle text-4xl text-amber-500 mb-4"></i>
+                        <h3 class="font-semibold text-xl">Could not load questions</h3>
+                        <p class="text-sm mt-2 text-zinc-500">Please make sure <strong>questions.json</strong> is in the same folder and open this file using a local web server (recommended) or VS Code Live Server.</p>
+                        <button onclick="location.reload()" class="mt-6 px-6 py-2 bg-zinc-900 text-white text-sm rounded-2xl">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        function loadProgressFromStorage() {
+            try {
+                const saved = localStorage.getItem('agile_mcq_progress');
+                if (saved) {
+                    userAnswers = JSON.parse(saved);
+                }
+            } catch (e) {}
+        }
+
+        function saveProgressToStorage() {
+            try {
+                localStorage.setItem('agile_mcq_progress', JSON.stringify(userAnswers));
+            } catch (e) {}
+        }
+
+        function updateProgressUI() {
+            const attempted = Object.keys(userAnswers).length;
+            const correct = Object.values(userAnswers).filter(a => a.correct).length;
+            const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+            // Top nav
+            document.getElementById('progress-text').textContent = `${attempted}/${questions.length}`;
+            const progressPct = questions.length > 0 ? Math.round((attempted / questions.length) * 100) : 0;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('accuracy-text').textContent = `(${accuracy}%)`;
+
+            // Sidebar
+            document.getElementById('sidebar-attempted').textContent = attempted;
+            document.getElementById('sidebar-correct').textContent = correct;
+            document.getElementById('sidebar-accuracy').textContent = `${accuracy}%`;
+        }
+
+        function updateSidebarStats() {
+            updateProgressUI();
+        }
+
+        function showQuestion(index) {
+            if (!questions.length || index < 0 || index >= questions.length) return;
+            
+            currentIndex = index;
+            const q = questions[index];
+            
+            // Update badge
+            document.getElementById('q-id-badge').textContent = String(q.id).padStart(3, '0');
+            
+            // Question text
+            document.getElementById('q-text').innerHTML = q.question;
+            
+            // Status badge
+            const statusEl = document.getElementById('q-status-badge');
+            const answerData = userAnswers[q.id];
+            
+            if (answerData) {
+                statusEl.className = `flex items-center gap-x-1.5 px-3 py-1 text-xs font-medium rounded-2xl ${answerData.correct ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400' : 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-400'}`;
+                statusEl.innerHTML = answerData.correct 
+                    ? `<i class="fa-solid fa-check"></i> <span>Correct</span>` 
+                    : `<i class="fa-solid fa-times"></i> <span>Incorrect</span>`;
+                statusEl.style.display = 'flex';
+            } else {
+                statusEl.style.display = 'none';
+            }
+
+            // Render options
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            q.options.forEach((optionText, idx) => {
+                const div = document.createElement('div');
+                div.className = `option-card group flex items-start gap-4 p-5 rounded-2xl cursor-pointer border-2`;
+                
+                const isSelected = answerData && answerData.selected === idx;
+                const isChecked = !!answerData;
+                
+                if (isSelected && isChecked) {
+                    if (answerData.correct) {
+                        div.classList.add('correct');
+                    } else {
+                        div.classList.add('incorrect');
+                    }
+                } else if (isSelected) {
+                    div.classList.add('selected');
+                }
+                
+                // Highlight correct answer if already checked
+                if (isChecked && idx === q.correct_index) {
+                    div.classList.add('correct');
+                }
+                
+                div.innerHTML = `
+                    <div class="flex-shrink-0">
+                        <div class="option-letter font-mono ${isChecked && idx === q.correct_index ? 'bg-emerald-500 text-white' : isSelected ? 'bg-indigo-600 text-white' : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 group-hover:bg-zinc-300 dark:group-hover:bg-zinc-600'}">
+                            ${letters[idx]}
+                        </div>
+                    </div>
+                    <div class="flex-1 pt-0.5 text-[15px] leading-snug text-zinc-700 dark:text-zinc-200">
+                        ${optionText}
+                    </div>
+                    ${isChecked && idx === q.correct_index ? 
+                        `<div class="flex-shrink-0"><i class="fa-solid fa-check-circle text-emerald-500 text-xl mt-0.5"></i></div>` : ''}
+                    ${isChecked && isSelected && !answerData.correct && idx !== q.correct_index ? 
+                        `<div class="flex-shrink-0"><i class="fa-solid fa-times-circle text-red-500 text-xl mt-0.5"></i></div>` : ''}
+                `;
+                
+                // Click handler
+                if (!isChecked) {
+                    div.onclick = () => selectOption(idx, div);
+                } else {
+                    div.style.cursor = 'default';
+                }
+                
+                container.appendChild(div);
+            });
+            
+            // Feedback area
+            const feedbackArea = document.getElementById('feedback-area');
+            if (answerData) {
+                showFeedback(q, answerData);
+            } else {
+                feedbackArea.classList.add('hidden');
+            }
+            
+            // Buttons state
+            document.getElementById('check-btn').classList.toggle('hidden', !!answerData);
+            document.getElementById('reveal-btn').classList.toggle('hidden', !answerData);
+            
+            // Update global progress
+            updateProgressUI();
+        }
+
+        function selectOption(optionIndex, element) {
+            const q = questions[currentIndex];
+            
+            // Deselect all
+            document.querySelectorAll('#options-container .option-card').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Select this
+            element.classList.add('selected');
+            
+            // Store temporary selection (until check)
+            if (!userAnswers[q.id]) {
+                userAnswers[q.id] = { selected: optionIndex, correct: false, marked: false };
+            } else {
+                userAnswers[q.id].selected = optionIndex;
+            }
+            
+            // Enable check button if hidden
+            document.getElementById('check-btn').classList.remove('hidden');
+        }
+
+        function checkAnswer() {
+            const q = questions[currentIndex];
+            const answerData = userAnswers[q.id];
+            
+            if (!answerData || answerData.selected === undefined) {
+                alert("Please select an option first!");
+                return;
+            }
+            
+            const isCorrect = answerData.selected === q.correct_index;
+            answerData.correct = isCorrect;
+            
+            saveProgressToStorage();
+            updateProgressUI();
+            
+            // Re-render the question with results
+            showQuestion(currentIndex);
+            
+            // Optional: auto next after delay?
+            // setTimeout(() => { if (confirm('Next question?')) nextQuestion(); }, 1800);
+        }
+
+        function revealAnswer() {
+            const q = questions[currentIndex];
+            const answerData = userAnswers[q.id] || {};
+            showFeedback(q, answerData);
+        }
+
+        function showFeedback(q, answerData) {
+            const feedbackArea = document.getElementById('feedback-area');
+            const iconContainer = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const correctLine = document.getElementById('feedback-correct');
+            const explEl = document.getElementById('explanation-text');
+            
+            feedbackArea.classList.remove('hidden');
+            
+            const isCorrect = answerData.correct;
+            
+            if (isCorrect) {
+                iconContainer.innerHTML = `<i class="fa-solid fa-check-circle text-emerald-500 text-3xl"></i>`;
+                iconContainer.className = `mt-0.5 w-9 h-9 flex-shrink-0 rounded-2xl flex items-center justify-center bg-emerald-100 dark:bg-emerald-950`;
+                titleEl.innerHTML = `Correct! Well done.`;
+                titleEl.className = `font-semibold text-lg text-emerald-600 dark:text-emerald-400`;
+                correctLine.innerHTML = '';
+            } else {
+                iconContainer.innerHTML = `<i class="fa-solid fa-times-circle text-red-500 text-3xl"></i>`;
+                iconContainer.className = `mt-0.5 w-9 h-9 flex-shrink-0 rounded-2xl flex items-center justify-center bg-red-100 dark:bg-red-950`;
+                titleEl.innerHTML = `Not quite.`;
+                titleEl.className = `font-semibold text-lg text-red-600 dark:text-red-400`;
+                
+                const correctOptionText = q.options[q.correct_index];
+                correctLine.innerHTML = `The correct answer was <strong class="font-semibold">${String.fromCharCode(65 + q.correct_index)}</strong> — ${correctOptionText}`;
+            }
+            
+            explEl.innerHTML = q.explanation || 'No explanation provided.';
+        }
+
+        function prevQuestion() {
+            let newIndex = currentIndex - 1;
+            if (newIndex < 0) newIndex = questions.length - 1;
+            showQuestion(newIndex);
+        }
+
+        function nextQuestion() {
+            let newIndex = currentIndex + 1;
+            if (newIndex >= questions.length) newIndex = 0;
+            showQuestion(newIndex);
+        }
+
+        function jumpToQuestion() {
+            const input = document.getElementById('jump-input');
+            const val = parseInt(input.value);
+            if (!val) return;
+            
+            // Find index by question id
+            const idx = questions.findIndex(q => q.id === val);
+            if (idx !== -1) {
+                showQuestion(idx);
+                input.value = '';
+            } else {
+                alert(`Question #${val} not found in the dataset.`);
+            }
+        }
+
+        function goToRandomUnanswered() {
+            const unanswered = questions
+                .map((q, idx) => ({idx, id: q.id}))
+                .filter(item => !userAnswers[item.id]);
+            
+            if (unanswered.length === 0) {
+                alert("All questions have been attempted!");
+                return;
+            }
+            
+            const random = unanswered[Math.floor(Math.random() * unanswered.length)];
+            showQuestion(random.idx);
+        }
+
+        function filterQuestions() {
+            const term = document.getElementById('search-input').value.toLowerCase().trim();
+            const resultsContainer = document.getElementById('search-results');
+            
+            if (!term || term.length < 2) {
+                resultsContainer.classList.add('hidden');
+                resultsContainer.innerHTML = '';
+                return;
+            }
+            
+            const matches = questions.filter(q => 
+                q.question.toLowerCase().includes(term) || 
+                q.explanation.toLowerCase().includes(term) ||
+                String(q.id).includes(term)
+            ).slice(0, 12); // limit results
+            
+            if (matches.length === 0) {
+                resultsContainer.innerHTML = `<div class="px-4 py-3 text-xs text-zinc-500">No matches found.</div>`;
+                resultsContainer.classList.remove('hidden');
+                return;
+            }
+            
+            let html = '';
+            matches.forEach(q => {
+                const ans = userAnswers[q.id];
+                let status = '';
+                if (ans) {
+                    status = ans.correct ? 
+                        `<span class="text-emerald-500"><i class="fa-solid fa-check fa-fw"></i></span>` : 
+                        `<span class="text-red-500"><i class="fa-solid fa-times fa-fw"></i></span>`;
+                }
+                
+                html += `
+                    <div onclick="jumpToQuestionById(${q.id}); document.getElementById('search-results').classList.add('hidden');" 
+                         class="px-4 py-2.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-between gap-3 rounded-2xl cursor-pointer text-sm">
+                        <div class="flex items-center gap-x-3 min-w-0">
+                            <span class="font-mono text-xs w-8 text-zinc-400">#${q.id}</span>
+                            <span class="truncate">${q.question.substring(0, 75)}${q.question.length > 75 ? '...' : ''}</span>
+                        </div>
+                        ${status}
+                    </div>
+                `;
+            });
+            
+            resultsContainer.innerHTML = html;
+            resultsContainer.classList.remove('hidden');
+        }
+
+        function jumpToQuestionById(id) {
+            const idx = questions.findIndex(q => q.id === id);
+            if (idx > -1) {
+                showQuestion(idx);
+                document.getElementById('search-input').value = '';
+                document.getElementById('search-results').classList.add('hidden');
+            }
+        }
+
+        function markForReview() {
+            const q = questions[currentIndex];
+            if (!userAnswers[q.id]) {
+                userAnswers[q.id] = { selected: null, correct: false, marked: true };
+            } else {
+                userAnswers[q.id].marked = !userAnswers[q.id].marked;
+            }
+            saveProgressToStorage();
+            
+            // Visual feedback
+            const badge = document.getElementById('q-status-badge');
+            if (userAnswers[q.id].marked) {
+                badge.style.display = 'flex';
+                badge.className = `flex items-center gap-x-1.5 px-3 py-1 text-xs font-medium rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400`;
+                badge.innerHTML = `<i class="fa-solid fa-flag"></i> <span>Marked for review</span>`;
+            } else {
+                showQuestion(currentIndex); // refresh to remove if needed
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function resetProgress() {
+            if (!confirm('Reset all progress and answers? This cannot be undone.')) return;
+            userAnswers = {};
+            localStorage.removeItem('agile_mcq_progress');
+            updateProgressUI();
+            showQuestion(currentIndex);
+        }
+
+        // Keyboard shortcuts
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', function(e) {
+                if (e.target.tagName === 'INPUT') return;
+                
+                switch(e.key) {
+                    case 'ArrowRight':
+                    case 'n':
+                    case 'N':
+                        e.preventDefault();
+                        nextQuestion();
+                        break;
+                    case 'ArrowLeft':
+                    case 'p':
+                    case 'P':
+                        e.preventDefault();
+                        prevQuestion();
+                        break;
+                    case ' ':
+                    case 'Enter':
+                        e.preventDefault();
+                        const checkBtn = document.getElementById('check-btn');
+                        if (!checkBtn.classList.contains('hidden')) {
+                            checkAnswer();
+                        } else {
+                            nextQuestion();
+                        }
+                        break;
+                    case '1':
+                    case 'a':
+                    case 'A':
+                        selectOptionByKey(0);
+                        break;
+                    case '2':
+                    case 'b':
+                    case 'B':
+                        selectOptionByKey(1);
+                        break;
+                    case '3':
+                    case 'c':
+                    case 'C':
+                        selectOptionByKey(2);
+                        break;
+                    case '4':
+                    case 'd':
+                    case 'D':
+                        selectOptionByKey(3);
+                        break;
+                    case 'r':
+                    case 'R':
+                        markForReview();
+                        break;
+                }
+            });
+            
+            // Add hint for shortcuts
+            console.log('%c[Agile MCQ] Keyboard shortcuts enabled: ←/→ or P/N for nav, 1-4/A-D to select, Space/Enter to check, R to mark review', 'color:#64748b');
+        }
+
+        function selectOptionByKey(optionIndex) {
+            const container = document.getElementById('options-container');
+            const cards = container.querySelectorAll('.option-card');
+            if (cards[optionIndex]) {
+                // If already answered, do nothing
+                if (userAnswers[questions[currentIndex].id]) return;
+                cards[optionIndex].click();
+            }
+        }
+
+        // Initialize everything
+        function init() {
+            initTailwind();
+            
+            // Restore theme
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.classList.remove('dark');
+            }
+            
+            loadQuestions().then(() => {
+                setupKeyboardShortcuts();
+                
+                // Bonus: show a welcome toast once
+                setTimeout(() => {
+                    if (Object.keys(userAnswers).length === 0) {
+                        const toast = document.createElement('div');
+                        toast.className = `fixed bottom-6 right-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-xl rounded-3xl px-5 py-4 text-sm flex items-center gap-x-3 max-w-xs`;
+                        toast.innerHTML = `
+                            <div class="text-emerald-500"><i class="fa-solid fa-lightbulb fa-lg"></i></div>
+                            <div class="text-xs leading-snug">Tip: Use <span class="font-mono bg-zinc-100 dark:bg-zinc-800 px-1.5 rounded">1 2 3 4</span> keys or <span class="font-mono">A B C D</span> to quickly select options. Press <span class="font-mono">Space</span> to check.</div>
+                        `;
+                        document.body.appendChild(toast);
+                        setTimeout(() => toast.style.transition = 'all .3s', 10);
+                        setTimeout(() => {
+                            toast.style.opacity = '0';
+                            setTimeout(() => toast.remove(), 300);
+                        }, 5200);
+                    }
+                }, 4200);
+            });
+            
+            // Make jump input work with Enter
+            const jumpInput = document.getElementById('jump-input');
+            jumpInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') jumpToQuestion();
+            });
+            
+            // Easter egg: click logo to go to first question
+            const logo = document.querySelector('.fa-graduation-cap');
+            if (logo) {
+                logo.parentElement.onclick = () => showQuestion(0);
+                logo.style.cursor = 'pointer';
+            }
+        }
+
+        // Boot app
+        window.onload = init;
+    </script>
+</body>
+</html>
